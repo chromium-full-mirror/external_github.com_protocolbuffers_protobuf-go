@@ -115,6 +115,11 @@ func TestRaceDetectionOnWrite(t *testing.T) {
 			},
 		},
 		{
+			name: "TestClearSize",
+			l1:   func() { x.ClearOptionalLazyNestedMessage() },
+			l2:   func() { proto.Size(x) },
+		},
+		{
 			name: "TestClearHas",
 			l1:   func() { x.ClearOptionalLazyNestedMessage() },
 			l2: func() {
